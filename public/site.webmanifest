@@ -1,0 +1,18 @@
+{
+  "name": "Oussama FARAH — Software Engineer",
+  "short_name": "oufarah",
+  "description": "Software engineering student at 1337 (42 Network). Systems programming, game development, full-stack web applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#06B6D4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

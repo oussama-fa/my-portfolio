@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1C1C1C"/>
+      <stop offset="100%" style="stop-color:#0A0A0A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bgGrad)"/>
+
+  <!-- Pixel art style game view -->
+  <g transform="translate(50, 20)">
+    <!-- Grid background -->
+    <g stroke="#2E2E2E" stroke-width="0.5">
+      <g>
+        <line x1="0" y1="0" x2="300" y2="0"/>
+        <line x1="0" y1="16" x2="300" y2="16"/>
+        <line x1="0" y1="32" x2="300" y2="32"/>
+        <line x1="0" y1="48" x2="300" y2="48"/>
+        <line x1="0" y1="64" x2="300" y2="64"/>
+        <line x1="0" y1="80" x2="300" y2="80"/>
+        <line x1="0" y1="96" x2="300" y2="96"/>
+        <line x1="0" y1="112" x2="300" y2="112"/>
+        <line x1="0" y1="128" x2="300" y2="128"/>
+        <line x1="0" y1="144" x2="300" y2="144"/>
+        <line x1="0" y1="160" x2="300" y2="160"/>
+        <line x1="0" y1="176" x2="300" y2="176"/>
+      </g>
+      <g>
+        <line x1="0" y1="0" x2="0" y2="176"/>
+        <line x1="16" y1="0" x2="16" y2="176"/>
+        <line x1="32" y1="0" x2="32" y2="176"/>
+        <line x1="48" y1="0" x2="48" y2="176"/>
+        <line x1="64" y1="0" x2="64" y2="176"/>
+        <line x1="80" y1="0" x2="80" y2="176"/>
+        <line x1="96" y1="0" x2="96" y2="176"/>
+        <line x1="112" y1="0" x2="112" y2="176"/>
+        <line x1="128" y1="0" x2="128" y2="176"/>
+        <line x1="144" y1="0" x2="144" y2="176"/>
+        <line x1="160" y1="0" x2="160" y2="176"/>
+        <line x1="176" y1="0" x2="176" y2="176"/>
+        <line x1="192" y1="0" x2="192" y2="176"/>
+        <line x1="208" y1="0" x2="208" y2="176"/>
+        <line x1="224" y1="0" x2="224" y2="176"/>
+        <line x1="240" y1="0" x2="240" y2="176"/>
+        <line x1="256" y1="0" x2="256" y2="176"/>
+        <line x1="272" y1="0" x2="272" y2="176"/>
+        <line x1="288" y1="0" x2="288" y2="176"/>
+        <line x1="300" y1="0" x2="300" y2="176"/>
+      </g>
+    </g>
+
+    <!-- Walls (1) -->
+    <g fill="#3F3F46">
+      <rect x="0" y="0" width="300" height="16"/>
+      <rect x="0" y="0" width="16" height="176"/>
+      <rect x="284" y="0" width="16" height="176"/>
+      <rect x="0" y="160" width="300" height="16"/>
+      <rect x="64" y="32" width="16" height="48"/>
+      <rect x="128" y="64" width="32" height="16"/>
+      <rect x="192" y="48" width="16" height="64"/>
+      <rect x="240" y="96" width="32" height="16"/>
+    </g>
+
+    <!-- Player (P) -->
+    <circle cx="40" cy="40" r="6" fill="#06B6D4"/>
+    <text x="40" y="44" font-family="monospace" font-size="8" fill="#06B6D4" text-anchor="middle">P</text>
+
+    <!-- Collectibles (C) -->
+    <g fill="#F59E0B">
+      <circle cx="100" cy="56" r="4"/>
+      <circle cx="140" cy="88" r="4"/>
+      <circle cx="172" cy="120" r="4"/>
+      <circle cx="220" cy="72" r="4"/>
+      <circle cx="80" cy="136" r="4"/>
+      <circle cx="156" cy="40" r="4"/>
+    </g>
+    <g font-family="monospace" font-size="7" fill="#F59E0B" text-anchor="middle">
+      <text x="100" y="59">C</text>
+      <text x="140" y="91">C</text>
+      <text x="172" y="123">C</text>
+      <text x="220" y="75">C</text>
+      <text x="80" y="139">C</text>
+      <text x="156" y="43">C</text>
+    </g>
+
+    <!-- Exit (E) -->
+    <rect x="260" y="136" width="16" height="16" fill="#22C55E" rx="2"/>
+    <text x="268" y="148" font-family="monospace" font-size="9" fill="#0A0A0A" text-anchor="middle">E</text>
+
+    <!-- Enemy (X) -->
+    <rect x="160" y="120" width="16" height="16" fill="#EF4444" rx="2"/>
+    <text x="168" y="132" font-family="monospace" font-size="9" fill="#FAFAF9" text-anchor="middle">X</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(20, 20)" font-family="monospace" font-size="9">
+    <rect x="0" y="0" width="12" height="12" fill="#3F3F46" rx="2"/>
+    <text x="18" y="10" fill="#A3A3A3">Wall (1)</text>
+    <circle cx="6" cy="30" r="5" fill="#06B6D4"/>
+    <text x="18" y="34" fill="#A3A3A3">Player (P)</text>
+    <circle cx="6" cy="50" r="5" fill="#F59E0B"/>
+    <text x="18" y="54" fill="#A3A3A3">Collectible (C)</text>
+    <rect x="0" y="65" width="12" height="12" fill="#22C55E" rx="2"/>
+    <text x="18" y="75" fill="#A3A3A3">Exit (E)</text>
+    <rect x="0" y="85" width="12" height="12" fill="#EF4444" rx="2"/>
+    <text x="18" y="95" fill="#A3A3A3">Enemy (X)</text>
+  </g>
+
+  <!-- MiniLibX badge -->
+  <text x="380" y="215" font-family="monospace" font-size="8" fill="#737373" text-anchor="end">MiniLibX / C</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A"/>
+      <stop offset="100%" style="stop-color:#131313"/>
+    </linearGradient>
+    <linearGradient id="cppGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00599C"/>
+      <stop offset="100%" style="stop-color:#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bgGrad)"/>
+  <g transform="translate(200, 112)">
+    <!-- C++ logo style -->
+    <rect x="-40" y="-40" width="80" height="80" rx="8" fill="url(#cppGrad)"/>
+    <text x="0" y="10" font-family="monospace" font-size="24" fill="#FAFAF9" text-anchor="middle" font-weight="bold">C++</text>
+    
+    <!-- Module indicators -->
+    <g font-family="monospace" font-size="7" fill="#737373" text-anchor="middle">
+      <text x="0" y="60">Cpp00 → Cpp09</text>
+      <text x="0" y="72">10 Modules</text>
+      <text x="0" y="84">OOP → STL</text>
+    </g>
+    
+    <!-- Progress indicator -->
+    <g transform="translate(-90, -60)">
+      <rect x="0" y="0" width="180" height="6" rx="3" fill="#2E2E2E"/>
+      <rect x="0" y="0" width="180" height="6" rx="3" fill="url(#cppGrad)"/>
+    </g>
+  </g>
+  
+  <!-- Module list -->
+  <g transform="translate(40, 30)" font-family="monospace" font-size="7" fill="#737373">
+    <text x="0" y="0">Cpp00: OOP Basics</text>
+    <text x="0" y="12">Cpp01: Memory/Refs</text>
+    <text x="0" y="24">Cpp02: Fixed-point</text>
+    <text x="0" y="36">Cpp03: Inheritance</text>
+    <text x="0" y="48">Cpp04: Polymorphism</text>
+    <text x="150" y="0">Cpp05: Exceptions</text>
+    <text x="150" y="12">Cpp06: Casts</text>
+    <text x="150" y="24">Cpp07: Templates</text>
+    <text x="150" y="36">Cpp08: Containers</text>
+    <text x="150" y="48">Cpp09: Algorithms</text>
+  </g>
+</svg>

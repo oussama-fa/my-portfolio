@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+@custom-variant light (&:is([data-theme="light"] *));
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--fg-primary);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist);
+  --color-card: var(--bg-secondary);
+  --color-card-foreground: var(--fg-primary);
+  --color-popover: var(--bg-secondary);
+  --color-popover-foreground: var(--fg-primary);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--bg-primary);
+  --color-secondary: var(--bg-tertiary);
+  --color-secondary-foreground: var(--fg-primary);
+  --color-muted: var(--bg-tertiary);
+  --color-muted-foreground: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--bg-primary);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+:root {
+  /* Dark theme (default) */
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #131313;
+  --bg-tertiary: #1C1C1C;
+  --fg-primary: #FAFAF9;
+  --fg-secondary: #A3A3A3;
+  --fg-muted: #737373;
+  --accent: #06B6D4;
+  --accent-hover: #22D3EE;
+  --accent-subtle: rgba(6, 182, 212, 0.12);
+  --border: #2E2E2E;
+  --code-bg: #1A1A1A;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --destructive: #EF4444;
+}
+
+[data-theme="light"] {
+  --bg-primary: #FAFAF9;
+  --bg-secondary: #F5F5F4;
+  --bg-tertiary: #E7E5E4;
+  --fg-primary: #1C1C1C;
+  --fg-secondary: #57534E;
+  --fg-muted: #78716C;
+  --accent: #0E7490;
+  --accent-hover: #0369A1;
+  --accent-subtle: rgba(14, 116, 144, 0.12);
+  --border: #D6D3D1;
+  --code-bg: #F5F5F4;
+  --success: #16A34A;
+  --warning: #D97706;
+  --destructive: #DC2626;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--fg-primary)] font-sans antialiased;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  ::selection {
+    @apply bg-[var(--accent-subtle)] text-[var(--fg-primary)];
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--bg-primary)];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .animate-in {
+    animation: animate-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes animate-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Terminal hero specific styles */
+.terminal-frame {
+  @apply relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)];
+  background-image:
+    linear-gradient(180deg, transparent 50%, rgba(255,255,255,0.02) 50%),
+    linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.02) 50%);
+  background-size: 4px 4px;
+}
+
+.terminal-frame::before {
+  content: '';
+  @apply absolute top-0 left-0 right-0 h-8 bg-[var(--bg-tertiary)] border-b border-[var(--border)];
+  background-image:
+    radial-gradient(circle at 12px 12px, #FF5F57 3px, transparent 3px),
+    radial-gradient(circle at 36px 12px, #FEBC2E 3px, transparent 3px),
+    radial-gradient(circle at 60px 12px, #28CA42 3px, transparent 3px);
+  background-repeat: no-repeat;
+  padding-left: 84px;
+}
+
+.cursor-blink::after {
+  content: '|';
+  @apply inline-block ml-1 text-[var(--accent)] animate-pulse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Game cartridge frames */
+.cartridge-so_long {
+  @apply relative rounded-xl border-4 p-4 font-mono text-sm;
+  border-color: #78716C;
+  background: #1C1C1C;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    inset 0 -1px 0 rgba(0,0,0,0.3),
+    0 4px 12px rgba(0,0,0,0.4);
+}
+
+.cartridge-cub3d {
+  @apply relative rounded-xl border-4 p-4 font-mono text-sm;
+  border-color: #3F3F46;
+  background: #0A0A0A;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    inset 0 -1px 0 rgba(0,0,0,0.5),
+    0 4px 12px rgba(0,0,0,0.5);
+}
+
+.cartridge-quad {
+  @apply relative rounded-xl border-4 p-4 font-mono text-sm;
+  border-color: #06B6D4;
+  background: #0A0A0A;
+  box-shadow:
+    inset 0 1px 0 rgba(6, 182, 212, 0.1),
+    inset 0 -1px 0 rgba(0,0,0,0.5),
+    0 4px 12px rgba(6, 182, 212, 0.15);
+}
+
+/* Section divider animation */
+.section-divider {
+  @apply relative h-1 w-full max-w-md mx-auto my-16 overflow-hidden;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.section-divider::after {
+  content: '';
+  @apply absolute top-0 left-0 h-full w-1/4 bg-[var(--accent)];
+  animation: divider-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes divider-draw {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-divider::after {
+    animation: none;
+    transform: translateX(300%);
+  }
+}
+
+/* Tagline reveal word-by-word */
+.tagline-word {
+  @apply inline-block opacity-0;
+  animation: word-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes word-reveal {
+  from { opacity: 0.25; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline-word {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Project card hover */
+.project-card {
+  @apply transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+.project-card:hover {
+  @apply translate-y-[-4px] shadow-[0_12px_32px_rgba(0,0,0,0.3)];
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

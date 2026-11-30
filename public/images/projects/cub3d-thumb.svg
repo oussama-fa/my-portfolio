@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A"/>
+      <stop offset="100%" style="stop-color:#131313"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1C1C1C"/>
+      <stop offset="50%" style="stop-color:#3F3F46"/>
+      <stop offset="100%" style="stop-color:#1C1C1C"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1C1C1C"/>
+      <stop offset="100%" style="stop-color:#0A0A0A"/>
+    </linearGradient>
+    <linearGradient id="ceilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A"/>
+      <stop offset="100%" style="stop-color:#1C1C1C"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bgGrad)"/>
+
+  <!-- Raycasting view: 3D perspective -->
+  <!-- Ceiling -->
+  <polygon points="0,0 400,0 400,112 0,112" fill="url(#ceilGrad)"/>
+
+  <!-- Walls - perspective columns -->
+  <g fill="url(#wallGrad)" stroke="#2E2E2E" stroke-width="0.5">
+    <!-- Left wall -->
+    <polygon points="50,112 100,112 120,180 30,180"/>
+    <polygon points="100,112 140,112 160,170 40,180"/>
+    <polygon points="140,112 170,112 185,165 55,170"/>
+    <!-- Center wall (closest) -->
+    <polygon points="170,112 230,112 230,200 170,200" fill="#3F3F46"/>
+    <!-- Right wall -->
+    <polygon points="230,112 260,112 275,165 215,170"/>
+    <polygon points="260,112 300,112 320,170 235,180"/>
+    <polygon points="300,112 350,112 370,180 280,180"/>
+  </g>
+
+  <!-- Floor -->
+  <polygon points="0,112 400,112 400,225 0,225" fill="url(#floorGrad)"/>
+
+  <!-- Minimap overlay -->
+  <g transform="translate(20, 20)" opacity="0.7">
+    <rect x="0" y="0" width="80" height="80" fill="#0A0A0A" stroke="#06B6D4" stroke-width="1"/>
+    <!-- Map walls -->
+    <rect x="5" y="5" width="70" height="2" fill="#3F3F46"/>
+    <rect x="5" y="73" width="70" height="2" fill="#3F3F46"/>
+    <rect x="5" y="5" width="2" height="70" fill="#3F3F46"/>
+    <rect x="73" y="5" width="2" height="70" fill="#3F3F46"/>
+    <rect x="20" y="20" width="10" height="30" fill="#3F3F46"/>
+    <rect x="50" y="30" width="20" height="10" fill="#3F3F46"/>
+    <!-- Player -->
+    <circle cx="30" cy="35" r="2" fill="#06B6D4"/>
+    <line x1="30" y1="35" x2="38" y2="28" stroke="#06B6D4" stroke-width="1.5"/>
+  </g>
+
+  <!-- DDA rays visualization -->
+  <g stroke="#06B6D4" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.4">
+    <line x1="200" y1="112" x2="50" y2="180"/>
+    <line x1="200" y1="112" x2="120" y2="180"/>
+    <line x1="200" y1="112" x2="200" y2="200"/>
+    <line x1="200" y1="112" x2="280" y2="170"/>
+    <line x1="200" y1="112" x2="350" y2="180"/>
+  </g>
+</svg>
