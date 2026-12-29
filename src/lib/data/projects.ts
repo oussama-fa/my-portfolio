@@ -7,7 +7,7 @@ export interface Project {
   stack: string[];
   myContributions: string[];
   whatILearned: string[];
-  githubUrl: string;
+  githubUrl?: string;
   demoUrl?: string;
   videoUrl?: string;
   thumbnail: string;
@@ -91,7 +91,7 @@ export const projects: Project[] = [
       'Concurrency patterns without modern C++ threading',
       'STL containers (vector, map, set) for server state'
     ],
-    githubUrl: 'https://github.com/oussama-fa/irc_42',
+    githubUrl: 'https://github.com/oussama-fa/ft_Irc_42',
     demoUrl: undefined,
     videoUrl: undefined,
     thumbnail: '/images/projects/irc-thumb.svg',
@@ -297,14 +297,13 @@ export const projects: Project[] = [
       'Static and dynamic routing (RIP, OSPF basics)',
       'Network troubleshooting with ping, traceroute, netstat'
     ],
-    whatILearned: [
-      'OSI model layer responsibilities and encapsulation',
-      'Subnet calculation: network/broadcast addresses, usable hosts',
-      'Router vs bridge: layer 2 vs layer 3 forwarding',
-      'Routing table structure and longest prefix match',
+whatILearned: [
+      'OSI 7-layer model understanding and application',
+      'IPv4 addressing, CIDR notation, VLSM subnetting',
+      'Bridge configuration and spanning tree concepts',
+      'Static and dynamic routing (RIP, OSPF basics)',
       'Practical network debugging and verification'
     ],
-    githubUrl: 'https://github.com/oussama-fa/Netpractice',
     demoUrl: undefined,
     videoUrl: undefined,
     thumbnail: '/images/projects/netpractice-thumb.svg',

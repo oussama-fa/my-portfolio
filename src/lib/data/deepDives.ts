@@ -55,7 +55,7 @@ export const deepDives: DeepDive[] = [
       'Channel state machine tracks modes (+t, +k, +l, +i), operators, bans',
       'STL containers: std::map for channels, std::vector for pollfd, std::set for user lists'
     ],
-    githubUrl: 'https://github.com/oussama-fa/irc_42',
+    githubUrl: 'https://github.com/oussama-fa/ft_Irc_42',
   },
   {
     id: 'minishell-syscalls',

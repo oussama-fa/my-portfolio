@@ -24,7 +24,7 @@ export default function NotFound() {
 
         <div className="bg-[var(--bg-secondary)] border border-[var(--border)] rounded-xl p-6 font-mono text-sm text-[var(--fg-muted)]">
           <pre className="text-left">
-{`$ curl -I https://oufarah.dev/this-page
+{`$ curl -I https://my-portfolio-oussama05farah-5777.vercel.app/this-page
 HTTP/1.1 404 Not Found
 Content-Type: text/html
 
@@ -40,7 +40,7 @@ $ _`}
             Back to Home
           </Link>
           <Link
-            href="#projects"
+            href="/#projects"
             className="px-6 py-3 rounded-xl border border-[var(--border)] text-[var(--fg-primary)] font-semibold hover:border-[var(--accent)] hover:bg-[var(--bg-tertiary)] transition-all"
           >
             View Projects

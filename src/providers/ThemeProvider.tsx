@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, ReactNode } from 'react';
 import { useTheme as useThemeHook } from '@/hooks/useTheme';
 
 interface ThemeContextType {

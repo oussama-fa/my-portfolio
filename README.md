@@ -2,7 +2,7 @@
 
 A modern, terminal-inspired portfolio website built with **Next.js 16**, **React 19**, and **Tailwind CSS 4**. Features a distinctive command-line aesthetic with smooth animations, dark/light theme switching, and a fully responsive design.
 
-**Live Demo:** [oufarah.me](https://oufarah.me) *(deploy on Vercel to get your URL)*
+**Live Demo:** [my-portfolio-oussama05farah-5777.vercel.app](https://my-portfolio-oussama05farah-5777.vercel.app)
 
 ---
 
@@ -14,7 +14,7 @@ A modern, terminal-inspired portfolio website built with **Next.js 16**, **React
 - **Game Development Section** — Dedicated area for game dev projects with cartridge-style cards
 - **Deep Dives** — Technical article previews linking to detailed write-ups
 - **Timeline** — Education & experience history with expandable details
-- **Contact Form** — Functional form with validation (configured for Formspree/EmailJS)
+- **Contact Form** — Functional form with validation and spam protection (Formspree)
 - **Theme Toggle** — Dark/Light mode with system preference detection and localStorage persistence
 - **Accessible** — Semantic HTML, skip links, ARIA labels, focus management
 - **SEO Ready** — Metadata, Open Graph tags, sitemap generation via `next-sitemap`
@@ -27,7 +27,7 @@ A modern, terminal-inspired portfolio website built with **Next.js 16**, **React
 |----------|--------------|
 | **Framework** | Next.js 16 (App Router), React 19 |
 | **Styling** | Tailwind CSS 4, CSS Variables, `tw-animate-css` |
-| **UI Components** | shadcn/ui patterns (Radix UI primitives), `@base-ui/react` |
+| **UI Components** | shadcn/ui patterns (Base UI primitives), `@base-ui/react` |
 | **Animation** | Motion (Framer Motion) |
 | **Icons** | Lucide React |
 | **Utilities** | `clsx`, `tailwind-merge`, `class-variance-authority` |
@@ -44,7 +44,7 @@ my-portfolio/
 ├── public/                 # Static assets (favicon, images, etc.)
 ├── src/
 │   ├── app/                # Next.js App Router pages
-│   │   ├── case-studies/   # Case study pages (dynamic routes)
+│   │   ├── case-studies/   # Case study pages
 │   │   │   └── sellerflow/
 │   │   ├── globals.css     # Global styles + CSS variables (theming)
 │   │   ├── layout.tsx      # Root layout with providers
@@ -70,14 +70,21 @@ my-portfolio/
 │   ├── hooks/              # Custom React hooks
 │   ├── lib/
 │   │   ├── data/
-│   │   │   └── timeline.ts # Timeline data (education/experience)
+│   │   │   ├── timeline.ts       # Timeline data (education/experience)
+│   │   │   ├── projects.ts       # Project showcase data
+│   │   │   ├── gameProjects.ts   # Game dev section data
+│   │   │   └── deepDives.ts      # Deep dive articles
 │   │   └── utils.ts        # Utility functions (cn, etc.)
 │   └── providers/          # React context providers
 │       └── ThemeProvider.tsx
 ├── .env.example            # Environment variable template
+├── .github/workflows/
+│   └── deploy.yml          # GitHub Pages deployment
 ├── components.json         # shadcn/ui config
+├── Dockerfile              # Multi-stage static build + nginx
+├── nginx.conf              # nginx routing/404 config
 ├── eslint.config.mjs       # ESLint flat config
-├── next.config.ts          # Next.js configuration
+├── next.config.ts          # Next.js configuration (static export)
 ├── next-sitemap.config.js  # Sitemap generation config
 ├── package.json
 ├── tsconfig.json
@@ -120,9 +127,12 @@ npm run dev
 # Build for production
 npm run build
 
-# Preview production build locally
-npm run start
+# Preview production build locally (static export)
+npx serve out
 ```
+
+`next start` is not supported with `output: 'export'` (static export). Serve the
+generated `out/` directory with any static file server instead.
 
 ### Linting
 
@@ -146,10 +156,7 @@ cp .env.example .env.local
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `NEXT_PUBLIC_SITE_URL` | Production URL (for sitemap, OG tags) | Yes (prod) |
-| `FORMSPREE_ENDPOINT` | Formspree form ID for contact form | No |
-| `EMAILJS_SERVICE_ID` | EmailJS service ID (alternative) | No |
-| `EMAILJS_TEMPLATE_ID` | EmailJS template ID | No |
-| `EMAILJS_PUBLIC_KEY` | EmailJS public key | No |
+| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | Formspree form endpoint for the contact form | No (falls back to a bundled endpoint) |
 
 ### Theming
 
@@ -162,23 +169,27 @@ Switch between dark/light mode via the theme toggle; preference persists in `loc
 
 ### Adding Projects
 
-Edit `src/components/ui/ProjectFilter.tsx` — add entries to the `projects` array:
+Edit `src/lib/data/projects.ts` — add an entry to the `projects` array:
 
 ```typescript
 {
   id: 'my-project',
-  title: 'Project Name',
-  description: 'Short description...',
-  longDescription: 'Detailed description for modal...',
-  tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
-  techStack: ['React', 'Node.js', 'Docker'],
+  name: 'Project Name',
+  description: 'Short description used by the card.',
+  longDescription: 'Detailed description shown in the case study/modal.',
+  category: 'fullstack', // 'fullstack' | 'systems' | 'graphics' | 'network' | 'devops'
+  stack: ['React', 'Node.js', 'Docker'],
+  myContributions: ['What you built', 'Impact'],
+  whatILearned: ['Lesson 1', 'Lesson 2'],
   githubUrl: 'https://github.com/...',
-  liveUrl: 'https://...',
-  imageUrl: '/images/project-thumb.png',
+  demoUrl: undefined, // optional live demo
+  videoUrl: undefined, // optional gameplay video
+  thumbnail: '/images/project-thumb.svg',
   featured: true,
-  category: 'fullstack', // 'fullstack' | 'game-dev' | 'systems' | 'tools'
 }
 ```
+
+Group related modules by setting `isGroup: true` and adding `subProjects` (each with a `name`, `description`, and `githubUrl`).
 
 ### Adding Case Studies
 
@@ -223,7 +234,7 @@ This project is configured for deployment to GitHub Pages with a custom domain.
 1. **Enable GitHub Pages:**
    - Go to your repository Settings → Pages
    - Source: "GitHub Actions"
-   - Custom domain: `oufarah.dev` (add your domain)
+   - Custom domain: `my-portfolio-oussama05farah-5777.vercel.app` (add your domain)
    - Enforce HTTPS: ✅
 
 2. **Configure DNS for your custom domain:**
@@ -238,7 +249,7 @@ This project is configured for deployment to GitHub Pages with a custom domain.
 
 3. **Add Environment Variables (Optional):**
    - Go to Settings → Secrets and variables → Actions → Variables
-   - Add `NEXT_PUBLIC_SITE_URL` = `https://oufarah.dev`
+   - Add `NEXT_PUBLIC_SITE_URL` = `https://my-portfolio-oussama05farah-5777.vercel.app`
 
 4. **Deploy:**
    - Push to `main` branch
@@ -253,32 +264,20 @@ This project is configured for deployment to GitHub Pages with a custom domain.
 
 ### Docker
 
-```dockerfile
-# Dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-EXPOSE 3000
-CMD ["node", "server.js"]
-```
+The project uses a multi-stage Dockerfile that builds the static export and serves
+it with nginx (including custom 404 handling):
 
 ```bash
 # Build & run
 docker build -t my-portfolio .
-docker run -p 3000:3000 my-portfolio
+docker run -p 8080:80 my-portfolio
+# Open http://localhost:8080
 ```
 
-> Enable `output: 'standalone'` in `next.config.ts` for Docker deployment. For GitHub Pages, `output: 'export'` is used instead.
+`next.config.ts` uses `output: 'export'`, so there is no Node server at runtime;
+the Dockerfile serves the generated `out/` directory with nginx. For Vercel or a
+Node server, remove `output: 'export'` and switch the Dockerfile back to the
+standalone output.
 
 ---
 
@@ -294,7 +293,7 @@ MIT License — feel free to use this as a template for your own portfolio. Attr
 Software Engineering Student @ 1337 (42 Network)  
 - GitHub: [@oufarah](https://github.com/oufarah)
 - LinkedIn: [oufarah](https://linkedin.com/in/oufarah)
-- Portfolio: [oufarah](https://oufarah.me)
+- Portfolio: [my-portfolio-oussama05farah-5777.vercel.app](https://my-portfolio-oussama05farah-5777.vercel.app)
 - Email: oussama.farah@1337.ma
 
 ---

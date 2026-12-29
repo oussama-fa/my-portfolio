@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Code, Server, Gamepad2, Terminal, GitBranch } from 'lucide-react';
+import { Server, Gamepad2, Terminal, GitBranch } from 'lucide-react';
 
 const focusAreas = [
   {
@@ -76,7 +76,7 @@ export function AboutSection() {
             transition={{ delay: 0.2 }}
             className="text-[var(--fg-secondary)] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
           >
-            I'm a computer science student at 1337 (42 Network). I'm a Full Stack Developer passionate about systems programming, constantly learning and building from the ground up.
+            I&apos;m a computer science student at 1337 (42 Network). I&apos;m a Full Stack Developer passionate about systems programming, constantly learning and building from the ground up.
           </motion.p>
         </div>
 

@@ -1,8 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { GitBranch, ExternalLink, ChevronRight, CheckCircle, Code, Database, Server, Shield, Globe, Layers } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { GitBranch, ExternalLink, CheckCircle, Code, Database, Server, Shield, Globe, Layers } from 'lucide-react';
 
 const techStack = {
   frontend: ['Next.js 15 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Recharts', 'Zod', 'Lucide React'],
@@ -293,7 +292,7 @@ Secrets live in Vault; repository contains only .env.example.`}
           <h2 className="font-heading text-3xl font-semibold text-[var(--fg-primary)] mb-4">Resources</h2>
           <div className="flex flex-wrap gap-4">
             <a
-              href="https://github.com/oussama-fa/SellerFlow"
+              href="https://github.com/oussama-fa/ft_transcendence_42"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] text-[var(--bg-primary)] font-semibold hover:bg-[var(--accent-hover)] transition-colors"

@@ -1,21 +1,28 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+const QUERY = '(prefers-reduced-motion: reduce)';
+
+let mediaQuery: MediaQueryList | undefined;
+
+const getMediaQuery = () => {
+  if (typeof window === 'undefined') return undefined;
+  if (!mediaQuery) mediaQuery = window.matchMedia(QUERY);
+  return mediaQuery;
+};
+
+const subscribe = (callback: () => void) => {
+  const query = getMediaQuery();
+  if (!query) return () => {};
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+};
+
+const getSnapshot = () => getMediaQuery()?.matches ?? false;
+
+const getServerSnapshot = () => false;
 
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mediaQuery.matches);
-
-    const handler = (event: MediaQueryListEvent) => {
-      setReduced(event.matches);
-    };
-
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

@@ -2,35 +2,72 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Send, CheckCircle, AlertCircle, Loader2, Mail, Link, GitBranch, FileText } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, Loader2, GitBranch } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+const ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mljbyeol';
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  subject?: string;
+  body?: string;
+}
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
+    name: '',
+    email: '',
     subject: '',
     body: '',
   });
+  const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
+  const validate = (data: typeof formData): FormErrors => {
+    const next: FormErrors = {};
+    if (data.name.trim().length < 2) next.name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) next.email = 'Please enter a valid email address.';
+    if (data.subject.trim().length < 5) next.subject = 'Subject must be at least 5 characters.';
+    if (data.body.trim().length < 20) next.body = 'Message must be at least 20 characters.';
+    return next;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const nextErrors = validate(formData);
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setStatus('idle');
+      setMessage('Please fix the highlighted fields.');
+      return;
+    }
+
     setStatus('submitting');
     setMessage('');
 
     try {
-      const response = await fetch('https://formspree.io/f/mljbyeol', {
+      const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          body: formData.body,
+        }),
       });
 
       if (response.ok) {
         setStatus('success');
         setMessage('Message sent. I\'ll reply within 24h.');
-        setFormData({ subject: '', body: '' });
+        setFormData({ name: '', email: '', subject: '', body: '' });
+        setErrors({});
       } else {
         throw new Error('Submission failed');
       }
@@ -41,11 +78,20 @@ export function ContactForm() {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors(prev => ({ ...prev, [name]: undefined }));
+    }
   };
+
+  const inputClass = (hasError?: string) => cn(
+    'w-full px-4 py-3.5 rounded-xl border bg-[var(--bg-primary)] text-[var(--fg-primary)]',
+    'placeholder:text-[var(--fg-muted)]',
+    'focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent',
+    'transition-all duration-200',
+    hasError ? 'border-[var(--destructive)]' : 'border-[var(--border)] hover:border-[var(--accent)]/50'
+  );
 
   return (
     <section id="contact" className="py-24 px-4" aria-labelledby="contact-heading">
@@ -60,55 +106,94 @@ export function ContactForm() {
             Get in Touch
           </h2>
           <p className="text-[var(--fg-secondary)] text-lg">
-            I'll review within 24h
+            I&apos;ll review within 24h
           </p>
         </div>
 
         {/* Contact Form */}
         <div className="bg-[var(--bg-secondary)] border border-[var(--border)] rounded-2xl p-6 md:p-8 mb-12">
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            {/* Subject */}
-            <div>
-              <label
-                htmlFor="subject"
-                className="block text-sm font-medium text-[var(--fg-primary)] mb-2"
-              >
-                Subject
-              </label>
-              <div className="relative">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Name */}
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium text-[var(--fg-primary)] mb-2">
+                  Name
+                </label>
                 <input
                   type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
+                  id="name"
+                  name="name"
+                  value={formData.name}
                   onChange={handleChange}
                   required
-                  minLength={5}
+                  minLength={2}
                   maxLength={80}
-                  placeholder='git commit -m "Your topic"'
-                  className={cn(
-                    'w-full px-4 py-3.5 rounded-xl border bg-[var(--bg-primary)] text-[var(--fg-primary)]',
-                    'placeholder:text-[var(--fg-muted)]',
-                    'focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent',
-                    'transition-all duration-200',
-                    status === 'error' && 'border-[var(--destructive)]',
-                    status !== 'error' && 'border-[var(--border)] hover:border-[var(--accent)]/50'
-                  )}
-                  aria-describedby="subject-hint"
+                  placeholder="Your name"
+                  className={inputClass(errors.name)}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
                   disabled={status === 'submitting'}
                 />
+                {errors.name && (
+                  <p id="name-error" className="mt-1 text-xs text-[var(--destructive)]">{errors.name}</p>
+                )}
               </div>
-              <p id="subject-hint" className="mt-1 text-xs text-[var(--fg-muted)]">
-                Brief summary (5-80 characters)
-              </p>
+
+              {/* Email */}
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-[var(--fg-primary)] mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  maxLength={120}
+                  placeholder="you@example.com"
+                  className={inputClass(errors.email)}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  disabled={status === 'submitting'}
+                />
+                {errors.email && (
+                  <p id="email-error" className="mt-1 text-xs text-[var(--destructive)]">{errors.email}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Subject */}
+            <div>
+              <label htmlFor="subject" className="block text-sm font-medium text-[var(--fg-primary)] mb-2">
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                required
+                minLength={5}
+                maxLength={80}
+                placeholder='git commit -m "Your topic"'
+                className={inputClass(errors.subject)}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'subject-error' : 'subject-hint'}
+                disabled={status === 'submitting'}
+              />
+              {errors.subject ? (
+                <p id="subject-error" className="mt-1 text-xs text-[var(--destructive)]">{errors.subject}</p>
+              ) : (
+                <p id="subject-hint" className="mt-1 text-xs text-[var(--fg-muted)]">Brief summary (5-80 characters)</p>
+              )}
             </div>
 
             {/* Body */}
             <div>
-              <label
-                htmlFor="body"
-                className="block text-sm font-medium text-[var(--fg-primary)] mb-2"
-              >
+              <label htmlFor="body" className="block text-sm font-medium text-[var(--fg-primary)] mb-2">
                 Message
               </label>
               <textarea
@@ -121,24 +206,20 @@ export function ContactForm() {
                 maxLength={2000}
                 rows={6}
                 placeholder="Details, context, links..."
-                className={cn(
-                  'w-full px-4 py-3.5 rounded-xl border bg-[var(--bg-primary)] text-[var(--fg-primary)] font-mono text-sm',
-                  'placeholder:text-[var(--fg-muted)] resize-none',
-                  'focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent',
-                  'transition-all duration-200',
-                  status === 'error' && 'border-[var(--destructive)]',
-                  status !== 'error' && 'border-[var(--border)] hover:border-[var(--accent)]/50'
-                )}
-                aria-describedby="body-hint"
+                className={cn(inputClass(errors.body), 'font-mono text-sm')}
+                aria-invalid={Boolean(errors.body)}
+                aria-describedby={errors.body ? 'body-error' : 'body-hint'}
                 disabled={status === 'submitting'}
               />
-              <p id="body-hint" className="mt-1 text-xs text-[var(--fg-muted)]">
-                Detailed message (20-2000 characters)
-              </p>
+              {errors.body ? (
+                <p id="body-error" className="mt-1 text-xs text-[var(--destructive)]">{errors.body}</p>
+              ) : (
+                <p id="body-hint" className="mt-1 text-xs text-[var(--fg-muted)]">Detailed message (20-2000 characters)</p>
+              )}
             </div>
 
             {/* Honeypot */}
-            <input type="checkbox" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+            <input type="checkbox" name="_gotcha" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
             {/* Submit Button */}
             <button

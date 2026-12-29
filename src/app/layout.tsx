@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://oufarah.dev'),
+  metadataBase: new URL('https://my-portfolio-oussama05farah-5777.vercel.app'),
   title: {
     default: 'Oussama FARAH — Software Engineer',
     template: '%s | Oussama FARAH',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://oufarah.dev',
+    url: 'https://my-portfolio-oussama05farah-5777.vercel.app',
     siteName: 'Oussama FARAH',
     title: 'Oussama FARAH — Software Engineer',
     description: 'Systems programming, game development, full-stack web applications.',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     images: ['/images/og-image.png'],
     creator: '@oussama_fa',
   },
-  verification: {},
+  verification: undefined,
 };
 
 export default function RootLayout({
@@ -72,6 +72,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="icon" href="/favicon.ico" sizes="any" />

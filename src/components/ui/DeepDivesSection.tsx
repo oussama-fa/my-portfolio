@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { deepDives, deepDiveCategories } from '@/lib/data/deepDives';
 import { DeepDiveCard } from './DeepDiveCard';
 import { useState, useMemo } from 'react';

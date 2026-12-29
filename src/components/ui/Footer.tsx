@@ -1,14 +1,10 @@
 'use client';
 
-import { GitBranch, Link, Mail, Rss } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { GitBranch, Link, Mail } from 'lucide-react';
+import { useState } from 'react';
 
 export function Footer() {
-  const [year, setYear] = useState(2025);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const [year] = useState(() => new Date().getFullYear());
 
   return (
     <footer className="border-t border-[var(--border)] py-12 px-4" role="contentinfo">
@@ -44,14 +40,7 @@ export function Footer() {
             >
               <Mail className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a
-              href="/rss.xml"
-              className="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
-              aria-label="RSS Feed"
-            >
-              <Rss className="h-5 w-5" aria-hidden="true" />
-            </a>
-          </div>
+            </div>
         </div>
       </div>
     </footer>

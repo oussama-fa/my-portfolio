@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ArrowLeft, Home } from 'lucide-react';
 import { useThemeContext } from '@/providers/ThemeProvider';
 
@@ -19,13 +20,10 @@ const navLinks = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isCaseStudiesPage, setIsCaseStudiesPage] = useState(false);
   const { scrollY } = useScroll();
   const { theme } = useThemeContext();
-
-  useEffect(() => {
-    setIsCaseStudiesPage(window.location.pathname.startsWith('/case-studies'));
-  }, []);
+  const pathname = usePathname();
+  const isCaseStudiesPage = pathname.startsWith('/case-studies');
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (latest) => {
@@ -66,14 +64,14 @@ export function Nav() {
       <div className="flex items-center gap-6">
         {isCaseStudiesPage ? (
           // Back button on case studies page
-          <motion.button
-            onClick={() => window.history.back()}
+          <motion.a
+            href="/"
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--accent-subtle)] transition-colors"
             aria-label="Go back"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             <span className="text-sm font-medium hidden sm:inline">Back</span>
-          </motion.button>
+          </motion.a>
         ) : (
           // Home link on main page
           <motion.button

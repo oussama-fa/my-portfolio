@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { GitBranch, GraduationCap, Briefcase, Code, ChevronRight, ChevronDown, Terminal, Zap } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { TimelineEntry } from '@/lib/data/timeline';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
@@ -9,11 +9,6 @@ import { useState } from 'react';
 interface TimelineProps {
   entries: TimelineEntry[];
 }
-
-const typeIcons = {
-  education: GraduationCap,
-  experience: Briefcase,
-};
 
 export function Timeline({ entries }: TimelineProps) {
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -110,29 +105,36 @@ export function Timeline({ entries }: TimelineProps) {
                     </p>
 
                     {/* Highlights */}
-                    <details className="group">
-                      <summary className="cursor-pointer flex items-center gap-2 text-sm font-medium text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors select-none">
-                        <span>Highlights & Projects</span>
-                        <motion.span
-                          animate={{ rotate: isExpanded(entry.date) ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="flex-shrink-0"
-                        >
-                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                        </motion.span>
-                      </summary>
-
-                      <motion.div
-                        initial={false}
-                        animate={{
-                          height: isExpanded(entry.date) ? 'auto' : 0,
-                          opacity: isExpanded(entry.date) ? 1 : 0,
-                          paddingTop: isExpanded(entry.date) ? '1rem' : 0,
-                          paddingBottom: isExpanded(entry.date) ? '0.5rem' : 0
-                        }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
+                    <button
+                      type="button"
+                      onClick={() => toggleEntry(entry.date)}
+                      aria-expanded={isExpanded(entry.date)}
+                      aria-controls={`highlights-${index}`}
+                      className="cursor-pointer flex items-center gap-2 text-sm font-medium text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors select-none"
+                    >
+                      <span>Highlights &amp; Projects</span>
+                      <motion.span
+                        animate={{ rotate: isExpanded(entry.date) ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="flex-shrink-0"
                       >
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </motion.span>
+                    </button>
+
+                    <motion.div
+                      id={`highlights-${index}`}
+                      initial={false}
+                      animate={{
+                        height: isExpanded(entry.date) ? 'auto' : 0,
+                        opacity: isExpanded(entry.date) ? 1 : 0,
+                        paddingTop: isExpanded(entry.date) ? '1rem' : 0,
+                        paddingBottom: isExpanded(entry.date) ? '0.5rem' : 0
+                      }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                      inert={!isExpanded(entry.date)}
+                    >
                         <div className="space-y-3">
                           {entry.highlights.map((highlight, i) => (
                             <div key={i} className="flex gap-3 text-sm text-[var(--fg-secondary)] leading-relaxed">
@@ -155,7 +157,6 @@ export function Timeline({ entries }: TimelineProps) {
                           )}
                         </div>
                       </motion.div>
-                    </details>
                   </div>
                 </div>
               </motion.div>

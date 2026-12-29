@@ -1,7 +1,6 @@
 'use client';
 
-import { GitBranch, Play, ArrowRight, ExternalLink } from 'lucide-react';
-import { motion } from 'motion/react';
+import { GitBranch, Play, ArrowRight } from 'lucide-react';
 import { GameProject } from '@/lib/data/gameProjects';
 import { cn } from '@/lib/utils';
 

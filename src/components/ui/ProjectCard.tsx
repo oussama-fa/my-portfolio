@@ -68,15 +68,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               Demo Video
             </a>
           )}
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border)] text-[var(--fg-secondary)] font-semibold text-sm hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-all flex items-center justify-center gap-2"
-          >
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            Source
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border)] text-[var(--fg-secondary)] font-semibold text-sm hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-all flex items-center justify-center gap-2"
+            >
+              <GitBranch className="h-4 w-4" aria-hidden="true" />
+              Source
+            </a>
+          )}
         </div>
       </div>
 
@@ -141,7 +143,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 animate={{ opacity: 1, height: 'auto' }}
                 className="mt-3 space-y-2 pl-4 border-l border-[var(--border)]"
               >
-                {project.subProjects.map((sub, i) => (
+                {project.subProjects.map((sub) => (
                   <li key={sub.name} className="text-sm text-[var(--fg-secondary)] leading-relaxed">
                     <a href={sub.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent)] transition-colors">
                       <span className="text-[var(--accent)] font-mono" aria-hidden="true">▸</span>
@@ -165,8 +167,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </svg>
           </summary>
           <ul className="mt-3 space-y-1.5 pl-4 border-l border-[var(--border)]">
-            {project.myContributions.slice(0, 3).map((contrib, i) => (
-              <li key={i} className="text-sm text-[var(--fg-secondary)] leading-relaxed relative">
+            {project.myContributions.slice(0, 3).map((contrib) => (
+              <li key={contrib} className="text-sm text-[var(--fg-secondary)] leading-relaxed relative">
                 <span className="absolute -left-3 top-1 h-1 w-1 rounded-full bg-[var(--accent)]" aria-hidden="true" />
                 {contrib}
               </li>

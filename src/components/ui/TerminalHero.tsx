@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import Image from 'next/image';
@@ -11,41 +11,42 @@ const commands = [
   { prompt: 'oussama@1337:~$', command: 'ls projects/', output: 'ft_transcendence/  cub3d/  irc/  minishell/  inception/  philosophers/  so_long/  Netpractice/' },
 ];
 
-export function TerminalHero() {
-  const reducedMotion = useReducedMotion();
-  const [currentCommand, setCurrentCommand] = useState(0);
-  const [typedText, setTypedText] = useState('');
-  const [showCursor, setShowCursor] = useState(true);
-  const [showOutput, setShowOutput] = useState(false);
-  const [outputLines, setOutputLines] = useState<string[]>([]);
-  const terminalRef = useRef<HTMLDivElement>(null);
-  const [showProfile, setShowProfile] = useState(false);
-  const [showPhilosophy, setShowPhilosophy] = useState(false);
+function TerminalHeroContent({ reducedMotion }: { reducedMotion: boolean }) {
+  const [currentCommand, setCurrentCommand] = useState(() => (reducedMotion ? commands.length - 1 : 0));
+  const [typedText, setTypedText] = useState(() => (reducedMotion ? commands[commands.length - 1].command : ''));
+  const [showOutput, setShowOutput] = useState(reducedMotion);
+  const [outputLines, setOutputLines] = useState<string[]>(() => (reducedMotion ? commands.map(c => c.output) : []));
+  const [showProfile, setShowProfile] = useState(reducedMotion);
+  const [showPhilosophy, setShowPhilosophy] = useState(reducedMotion);
 
   useEffect(() => {
-    if (reducedMotion) {
-      setCurrentCommand(commands.length - 1);
-      setTypedText(commands[commands.length - 1].command);
-      setShowOutput(true);
-      setOutputLines(commands.map(c => c.output));
-      setShowProfile(true);
-      setShowPhilosophy(true);
-      return;
-    }
+    if (reducedMotion) return;
+
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
 
     const runSequence = async () => {
       for (let i = 0; i < commands.length; i++) {
+        if (cancelled) return;
         setCurrentCommand(i);
         setTypedText('');
         setShowOutput(false);
 
         const cmd = commands[i].command;
         for (let j = 0; j <= cmd.length; j++) {
+          if (cancelled) return;
           setTypedText(cmd.slice(0, j));
-          await new Promise(r => setTimeout(r, 25));
+          await new Promise<void>(resolve => {
+            const timer = setTimeout(resolve, 25);
+            timers.push(timer);
+          });
         }
 
-        await new Promise(r => setTimeout(r, 350));
+        await new Promise<void>(resolve => {
+          const timer = setTimeout(resolve, 350);
+          timers.push(timer);
+        });
+        if (cancelled) return;
         setShowOutput(true);
 
         if (i === 0) {
@@ -56,39 +57,21 @@ export function TerminalHero() {
           setOutputLines(prev => [...prev, commands[i].output]);
         }
 
-        await new Promise(r => setTimeout(r, 700));
+        await new Promise<void>(resolve => {
+          const timer = setTimeout(resolve, 700);
+          timers.push(timer);
+        });
       }
     };
 
-    runSequence();
+    const start = setTimeout(() => void runSequence(), 0);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(start);
+      timers.forEach(clearTimeout);
+    };
   }, [reducedMotion]);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setShowCursor(true);
-      return;
-    }
-    const interval = setInterval(() => setShowCursor(prev => !prev), 530);
-    return () => clearInterval(interval);
-  }, [reducedMotion]);
-
-  const [taglineVisible, setTaglineVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTaglineVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (terminalRef.current) {
-      observer.observe(terminalRef.current);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section
@@ -96,7 +79,7 @@ export function TerminalHero() {
       className="min-h-screen flex items-center justify-center px-4 pt-24 pb-20 relative"
       aria-labelledby="hero-title"
     >
-      <div className="w-full max-w-3xl" ref={terminalRef}>
+      <div className="w-full max-w-3xl">
         {/* Terminal Frame */}
         <div className="terminal-frame shadow-[0_24px_48px_rgba(0,0,0,0.5)] overflow-hidden">
           <div className="pt-8 pb-6 px-6 font-mono text-sm leading-relaxed text-[var(--fg-primary)]">
@@ -105,7 +88,7 @@ export function TerminalHero() {
                 <div className="flex items-baseline gap-2">
                   <span className="text-[var(--fg-muted)]">{cmd.prompt}</span>
                   <span className="text-[var(--fg-primary)]">{index === currentCommand ? typedText : cmd.command}</span>
-                  {index === currentCommand && showCursor && !reducedMotion && (
+                  {index === currentCommand && (
                     <span className="cursor-blink text-[var(--accent)]" aria-hidden="true" />
                   )}
                 </div>
@@ -171,7 +154,7 @@ export function TerminalHero() {
                             Learning Philosophy
                           </div>
                           <p className="text-[var(--fg-secondary)] leading-relaxed">
-                            "Master the fundamentals, then build complex systems on solid ground."
+                            &ldquo;Master the fundamentals, then build complex systems on solid ground.&rdquo;
                           </p>
                           <p className="text-[var(--fg-muted)] text-sm mt-2">
                             — 42 Network curriculum: systems, graphics, networking, and C++ modules
@@ -248,4 +231,9 @@ export function TerminalHero() {
       </motion.div>
     </section>
   );
+}
+
+export function TerminalHero() {
+  const reducedMotion = useReducedMotion();
+  return <TerminalHeroContent key={reducedMotion ? 'reduced' : 'animated'} reducedMotion={reducedMotion} />;
 }

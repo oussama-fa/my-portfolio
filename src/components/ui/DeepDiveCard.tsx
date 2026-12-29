@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 import { GitBranch, ChevronDown, Code, ExternalLink } from 'lucide-react';
 import { DeepDive } from '@/lib/data/deepDives';
-import { cn } from '@/lib/utils';
 import { useState } from 'react';
 
 interface DeepDiveCardProps {
@@ -76,6 +75,7 @@ export function DeepDiveCard({ deepDive, index }: DeepDiveCardProps) {
         id={`deep-dive-content-${deepDive.id}`}
         className="overflow-hidden"
         initial={false}
+        inert={!open}
         animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0, paddingTop: open ? '1.5rem' : 0, paddingBottom: open ? '1.5rem' : 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         style={{ height: open ? 'auto' : 0 }}

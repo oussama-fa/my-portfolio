@@ -10,7 +10,7 @@ Disallow: /assets/
 Disallow: /cv.pdf
 
 # Host
-Host: https://oufarah.dev
+Host: https://my-portfolio-oussama05farah-5777.vercel.app
 
 # Sitemaps
-Sitemap: https://oufarah.dev/sitemap.xml
+Sitemap: https://my-portfolio-oussama05farah-5777.vercel.app/sitemap.xml

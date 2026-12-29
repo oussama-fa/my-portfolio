@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 import { gameProjects } from '@/lib/data/gameProjects';
 import { GameCartridge } from './GameCartridge';
-import { cn } from '@/lib/utils';
 
 export function GameDevSection() {
   return (
